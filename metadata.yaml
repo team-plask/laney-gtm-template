@@ -1,0 +1,6 @@
+homepage: "https://www.laney.app"
+documentation: "https://guide.laney.app/en/docs/customer-conversations-149b2493/website-chat"
+versions:
+  # Latest version
+  - sha: faa97899749747b8290d99f38d9c93da01b61bae
+    changeNotes: Initial release.
