@@ -2,5 +2,7 @@ homepage: "https://www.laney.app"
 documentation: "https://guide.laney.app/en/docs/customer-conversations-149b2493/website-chat"
 versions:
   # Latest version
+  - sha: 48faff1194c5e9e46e73902cf3f77b26578a9cb6
+    changeNotes: Encode the site address with encodeUri() in the loader URL.
   - sha: faa97899749747b8290d99f38d9c93da01b61bae
     changeNotes: Initial release.
