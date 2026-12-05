@@ -54,13 +54,14 @@ ___TEMPLATE_PARAMETERS___
 ___SANDBOXED_JS_FOR_WEB_TEMPLATE___
 
 const createArgumentsQueue = require('createArgumentsQueue');
+const encodeUri = require('encodeUri');
 const injectScript = require('injectScript');
 
 // Commands sent before the loader arrives (LaneyChat('open')) wait in the
 // queue it drains; the loader then answers them and every later one.
 createArgumentsQueue('LaneyChat', '_laneyChatQ');
 injectScript(
-  'https://' + data.site + '/embed.js',
+  'https://' + encodeUri(data.site) + '/embed.js',
   data.gtmOnSuccess,
   data.gtmOnFailure,
   'laney-chat'
@@ -160,10 +161,11 @@ ___TESTS___
 scenarios:
 - name: Loads the site's loader and keeps early commands
   code: |-
-    mock('injectScript', (url, onSuccess) => onSuccess());
+    let loaded;
+    mock('injectScript', (url, onSuccess) => { loaded = url; onSuccess(); });
     runCode({ site: 'acme.laney.app' });
     assertApi('createArgumentsQueue').wasCalledWith('LaneyChat', '_laneyChatQ');
-    assertApi('injectScript').wasCalled();
+    assertThat(loaded).isEqualTo('https://acme.laney.app/embed.js');
     assertApi('gtmOnSuccess').wasCalled();
 - name: Reports a failed load
   code: |-
